@@ -218,6 +218,8 @@ h1 {
     display: block;
 }
 
+/* Footer */
+
 .footer {
     display: flex;
     justify-content: space-between;
@@ -226,6 +228,7 @@ h1 {
     padding-top: 20px;
     margin-bottom: 20px;
     font-size: 11px;
+    gap: 10px;
 }
 
 .footer a {
@@ -241,14 +244,6 @@ h1 {
 
 .footer a:hover {
     background: var(--orange);
-}
-
-.footer a .fa {
-    display: block;
-    font-family: 'Vazirmatn', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0;
-    margin-top: 5px;
 }
 
 @media(max-width:600px) {
@@ -290,7 +285,7 @@ h1 {
 
 <header class="topbar">
     <span>THE TORANJ ARCHIVE</span>
-    <span>01 / 08</span>
+    <span>01 / 09</span>
 </header>
 
 <section class="hero">
@@ -427,11 +422,14 @@ h1 {
 
 <footer class="footer">
 
+    <a href="index.html">
+        ← PREVIOUS PAGE
+    </a>
+
     <span>THE TORANJ ARCHIVE · 2026</span>
 
     <a href="twenty.html">
         NEXT PAGE →
-        <span class="fa">صفحه‌ی بعد</span>
     </a>
 
 </footer>
@@ -445,4 +443,4 @@ function toggleCard(card) {
 </script>
 
 </body>
-    </html>
+            </html>
