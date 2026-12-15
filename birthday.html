@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday, Toranj!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f8f2e8;
+    --paper: #fffdf8;
+    --blue: #7896b3;
+    --dark-blue: #405d78;
+    --orange: #d98c59;
+    --text: #4b4a45;
+    --muted: #8c8981;
+    --line: #e8dfd1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    overflow-x: hidden;
+}
+
+.page {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 20px 60px;
+}
+
+/* HEADER */
+
+.top-label {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.number {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    color: var(--dark-blue);
+    font-size: clamp(35px, 7vw, 65px);
+    line-height: 1.15;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    text-align: center;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 16px;
+    color: var(--orange);
+    margin-bottom: 35px;
+}
+
+/* DECORATIONS */
+
+.decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 25px auto;
+    color: var(--orange);
+}
+
+.star {
+    font-size: 19px;
+}
+
+.small-star {
+    font-size: 12px;
+    color: var(--blue);
+}
+
+.ribbon {
+    width: 110px;
+    height: 23px;
+    position: relative;
+    background: #d9b8b0;
+    margin: 35px auto 45px;
+    opacity: .9;
+}
+
+.ribbon::before,
+.ribbon::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 42px;
+    height: 38px;
+    border: 2px solid #d9b8b0;
+    border-radius: 50% 50% 10% 50%;
+}
+
+.ribbon::before {
+    left: -35px;
+    transform: rotate(25deg);
+}
+
+.ribbon::after {
+    right: -35px;
+    transform: rotate(-25deg);
+}
+
+.ribbon-center {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    background: #c99f98;
+    left: 50%;
+    top: -1px;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+/* CAKE */
+
+.cake-area {
+    text-align: center;
+    margin: 35px 0 45px;
+}
+
+.cake {
+    font-size: 65px;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+}
+
+.cake-caption {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* LETTER */
+
+.letter {
+    position: relative;
+    background: var(--paper);
+    max-width: 690px;
+    margin: 0 auto;
+    padding: 55px 48px;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 35px rgba(90, 75, 55, .07);
+}
+
+.letter::before {
+    content: "A LETTER FOR YOU";
+    position: absolute;
+    top: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--blue);
+}
+
+.letter-content {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 14px;
+    line-height: 2.7;
+    color: #55524c;
+    white-space: pre-line;
+}
+
+.letter-content p {
+    margin-bottom: 22px;
+}
+
+.letter-content .greeting {
+    color: var(--dark-blue);
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.signature {
+    margin-top: 40px;
+    text-align: left;
+    direction: rtl;
+    color: var(--dark-blue);
+    line-height: 2.5;
+}
+
+.signature strong {
+    color: var(--orange);
+    font-size: 17px;
+}
+
+/* PAPER DECORATIONS */
+
+.paper-note {
+    background: #f2e5d6;
+    width: fit-content;
+    max-width: 180px;
+    padding: 12px 18px;
+    font-size: 11px;
+    color: #8c725f;
+    transform: rotate(-4deg);
+    margin: 30px 0 30px auto;
+    box-shadow: 2px 4px 8px rgba(0,0,0,.05);
+}
+
+.paper-note.second {
+    background: #e4ebf0;
+    color: var(--dark-blue);
+    transform: rotate(3deg);
+    margin: 30px auto 30px 0;
+}
+
+/* FINAL MESSAGE */
+
+.final-section {
+    text-align: center;
+    margin: 65px auto 35px;
+    padding: 30px 15px;
+}
+
+.final-line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(21px, 4vw, 30px);
+    line-height: 1.6;
+    color: var(--dark-blue);
+    max-width: 550px;
+    margin: auto;
+}
+
+.final-persian {
+    direction: rtl;
+    font-family: 'Vazirmatn', sans-serif;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.heart {
+    color: var(--orange);
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 55px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer .name {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-blue);
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 690px;
+    margin: 45px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--dark-blue);
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.navigation a:hover {
+    color: var(--orange);
+}
+
+@media(max-width: 600px) {
+    .page {
+        padding: 25px 15px 45px;
+    }
+
+    .letter {
+        padding: 55px 23px 35px;
+    }
+
+    .letter-content {
+        font-size: 13px;
+        line-height: 2.6;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .ribbon {
+        margin-top: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="top-label">
+        THE TORANJ ARCHIVE
+    </div>
+
+    <div class="number">08 / 08</div>
+
+    <h1>HAPPY 20TH<br>BIRTHDAY, TORANJ!</h1>
+
+    <div class="subtitle" dir="rtl">
+        بالاخره رسیدیم به امروز...
+    </div>
+
+    <div class="decoration">
+        <span class="small-star">✦</span>
+        <span class="star">✧</span>
+        <span class="small-star">✦</span>
+    </div>
+
+    <div class="ribbon">
+        <div class="ribbon-center"></div>
+    </div>
+
+    <div class="cake-area">
+        <div class="cake">🎂</div>
+        <div class="cake-caption">A LITTLE CELEBRATION FOR YOU</div>
+    </div>
+
+    <div class="paper-note">
+        To my favorite girl ♡
+    </div>
+
+    <div class="letter">
+
+        <div class="letter-content">
+
+            <p class="greeting">ترنج عزیزم،</p>
+
+            <p>
+                بالاخره رسیدیم به آخرین صفحه‌ی این آرشیو؛ صفحه‌ای که از همون اول می‌دونستم قراره به امروز ختم بشه.
+            </p>
+
+            <p>
+                راستش نمی‌دونم از کجا باید شروع کنم. از روزی که برای اولین بار نوشته‌هات رو خوندم؟ از اون پیام ساده‌ای که فرستادم و هیچ تصوری از ادامه‌ش نداشتم؟ یا از تمام روزهایی که بعد از اون، کم‌کم تبدیل شدی به یکی از آدم‌های مهم زندگی من؟
+            </p>
+
+            <p>
+                عجیبه، نه؟ گاهی آدم‌ها بدون اینکه از قبل بشناسیمشون، وارد زندگی‌مون می‌شن و بعد از مدتی متوجه می‌شیم چقدر از خاطراتمون با حضورشون گره خورده. تو برای من یکی از همون آدم‌هایی.
+            </p>
+
+            <p>
+                ما از یک آشنایی ساده شروع کردیم و رسیدیم به خاطراتی که هر کدومشون گوشه‌ای از ذهن من رو برای خودشون نگه داشتن. از روزهایی که فقط از پشت صفحه با هم حرف می‌زدیم تا اولین باری که روبه‌روی هم قرار گرفتیم؛ از دیدارهایی که دلم نمی‌خواست زود تموم بشن تا تمام لحظه‌هایی که حتی از فاصله‌ی دور، کنار هم بودیم.
+            </p>
+
+            <p>
+                شاید نتونم دقیقاً توضیح بدم دوستی با تو چه چیزی به زندگی من اضافه کرده، اما می‌دونم بعضی آدم‌ها رو نمی‌شه با تعداد پیام‌ها، تماس‌ها یا خاطرات مشترک اندازه گرفت. ارزش بعضی حضورها خیلی بیشتر از چیزیه که بشه به زبون آورد.
+            </p>
+
+            <p>
+                ترنج، من تو رو با تمام ویژگی‌هایی که ازت می‌شناسم دوست دارم؛ با اون جسارتت برای دنبال کردن خواسته‌هات، با قلب مهربونت، با نگاه عمیقت به آدم‌ها و اتفاقات، با ذوقی که برای خوشحالی دیگران داری و حتی با تمام تفاوت‌هایی که تو رو به خودت تبدیل می‌کنن.
+            </p>
+
+            <p>
+                امیدوارم بیست‌سالگی برات شروع فصل قشنگی باشه. فصلی پر از اتفاق‌هایی که مدت‌ها منتظرشون بودی، رؤیاهایی که یکی‌یکی به واقعیت تبدیل می‌شن و تجربه‌هایی که حتی فکر کردن بهشون هم لبخند به لبت میاره.
+            </p>
+
+            <p>
+                امیدوارم دنیا به اندازه‌ی تمام تلاش‌هایی که می‌کنی، باهات مهربون باشه. امیدوارم هیچ‌وقت از بزرگ فکر کردن نترسی، برای خواسته‌هات قدم برداری و هیچ‌کدوم از سختی‌های مسیر باعث نشن خودت و توانایی‌هات رو فراموش کنی.
+            </p>
+
+            <p>
+                برات آدم‌هایی رو آرزو می‌کنم که بودنت رو قدر بدونن؛ آدم‌هایی که کنارشان مجبور نباشی چیزی رو پنهان کنی، که شادی‌هات رو باهات جشن بگیرن و در روزهای سخت، حضوری امن و قابل اعتماد داشته باشن.
+            </p>
+
+            <p>
+                برات سفرهای قشنگ، کتاب‌های دوست‌داشتنی، آهنگ‌هایی برای تمام فصل‌های زندگی، خنده‌های از ته دل، صبح‌های پرامید و شب‌هایی آروم آرزو می‌کنم. امیدوارم جاهایی رو ببینی که همیشه دلت می‌خواسته و چیزهایی رو تجربه کنی که هنوز حتی اسمشون رو نمی‌دونی.
+            </p>
+
+            <p>
+                اما بین تمام این آرزوها، یک چیز از همه برام مهم‌تره: امیدوارم از زندگی‌ای که برای خودت می‌سازی لذت ببری. امیدوارم در مسیر رسیدن به آینده، فراموش نکنی که همین امروز هم بخشی از زندگیته؛ پس برای خوشحال بودن منتظر رسیدن به مقصد نمون.
+            </p>
+
+            <p>
+                و می‌خوام یه چیز دیگه هم بهت بگم.
+            </p>
+
+            <p>
+                ممنونم که وارد زندگی من شدی. ممنونم برای تمام وقت‌هایی که شنونده بودی، برای لحظه‌هایی که خندیدیم، برای خاطراتی که ساختیم و حتی برای روزهایی که شاید خودت ندونی حضورت چقدر برام ارزشمند بوده.
+            </p>
+
+            <p>
+                نمی‌دونم چند سال دیگه وقتی به این صفحه برمی‌گردی، چه چیزهایی تغییر کرده. نمی‌دونم هر کدوممون کجای زندگی ایستادیم یا چه اتفاق‌هایی رو پشت سر گذاشتیم. اما امیدوارم هنوز هم برای همون چیزهای کوچیک ذوق کنیم، هنوز حرف‌های زیادی برای گفتن داشته باشیم و هنوز فرصت ساختن خاطرات تازه رو کنار هم پیدا کنیم.
+            </p>
+
+            <p>
+                این آرشیو بالاخره به آخرین صفحه‌اش رسید، اما من دلم نمی‌خواد این آخرین صفحه‌ی داستان ما باشه. دلم می‌خواد سال‌های بعد، خاطرات بیشتری داشته باشیم؛ چیزهایی که هنوز اتفاق نیفتادن، جاهایی که هنوز با هم نرفتیم و حرف‌هایی که هنوز فرصت نکردیم به هم بگیم.
+            </p>
+
+            <p class="greeting">
+                زادروزت پرنور و خجسته، عزیزکرده‌ی من.
+            </p>
+
+            <p>
+                امیدوارم بیست‌سالگیت به قشنگی تمام آرزوهایی باشه که توی دلت داری.
+            </p>
+
+            <p>
+                دوستت دارم.
+            </p>
+
+            <div class="signature">
+                <strong>موندگارم شو، گرون‌زاده.</strong>
+                <br>
+                با تمام مهر،
+                <br>
+                یگانه ♡
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="paper-note second">
+        Here's to all the pages yet to come.
+    </div>
+
+    <div class="decoration">
+        <span class="small-star">✦</span>
+        <span class="star">♡</span>
+        <span class="small-star">✦</span>
+    </div>
+
+    <div class="final-section">
+
+        <div class="final-line">
+            This archive ends here.<br>
+            Our story doesn't.
+        </div>
+
+        <div class="final-persian">
+            این آرشیو اینجا تموم می‌شه؛ داستان ما نه.
+        </div>
+
+        <div class="heart">♡</div>
+
+    </div>
+
+    <div class="footer">
+        THE TORANJ ARCHIVE
+        <div class="name">Made with love, by Yeganeh.</div>
+    </div>
+
+    <div class="navigation">
+        <a href="letters.html">← PREVIOUS PAGE</a>
+        <a href="index.html">BACK TO THE BEGINNING ↑</a>
+    </div>
+
+</div>
+
+</body>
+</html>
