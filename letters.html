@@ -115,6 +115,8 @@ body {
 .envelopes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    align-items: stretch;
     gap: 20px;
 }
 
@@ -125,11 +127,15 @@ body {
     text-align: center;
     font-family: inherit;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
 }
 
 .envelope-art {
     position: relative;
     height: 125px;
+    flex-shrink: 0;
     background: #e9e3d7;
     border: 1px solid #d8cbb9;
     overflow: hidden;
@@ -204,12 +210,23 @@ body {
     margin-top: 12px;
     direction: ltr;
     line-height: 1.5;
+    min-height: 3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .envelope-month {
     color: var(--muted);
     font-size: 12px;
     margin-top: 3px;
+}
+
+.lock-label {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 10px;
+    margin-top: 5px;
 }
 
 /* LOCKED ENVELOPES */
@@ -233,13 +250,6 @@ body {
 
 .locked .envelope-name {
     color: #928a80;
-}
-
-.lock-label {
-    display: inline-block;
-    color: var(--orange);
-    font-size: 10px;
-    margin-top: 5px;
 }
 
 /* LETTER MODAL */
@@ -435,6 +445,7 @@ body {
 @media(max-width: 650px) {
     .envelopes {
         grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 1fr;
         gap: 18px 12px;
     }
 
@@ -633,13 +644,8 @@ body {
 </div>
 
 <nav class="navigation">
-    <a href="reasons.html">
-        ← PREVIOUS PAGE
-    </a>
-
-    <a href="birthday.html">
-        NEXT PAGE →
-    </a>
+    <a href="reasons.html">← PREVIOUS PAGE</a>
+    <a href="birthday.html">NEXT PAGE →</a>
 </nav>
 
 </div>
