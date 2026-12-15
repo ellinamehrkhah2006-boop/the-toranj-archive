@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Twenty & Beyond | Toranj Archive</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600&display=swap');
+
+:root {
+    --cream: #f7f1e7;
+    --paper: #fffaf2;
+    --blue: #344f70;
+    --orange: #d98250;
+    --text: #45413d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    padding: 25px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #d8cdbb;
+    padding-bottom: 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--blue);
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 10px 45px;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    letter-spacing: 4px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.eyebrow .fa {
+    font-family: 'Vazirmatn', sans-serif;
+    letter-spacing: 0;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--blue);
+    font-size: clamp(48px, 9vw, 75px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.persian-title {
+    direction: rtl;
+    font-size: 19px;
+    color: var(--orange);
+    margin-bottom: 22px;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #888078;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Letter */
+
+.letter {
+    background: var(--paper);
+    border: 1px solid #e8ddcc;
+    padding: 55px 65px;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(80, 65, 45, 0.06);
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #eee3d4;
+    pointer-events: none;
+}
+
+.letter-content {
+    position: relative;
+    z-index: 1;
+}
+
+.letter-label {
+    color: var(--orange);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.letter-label .fa {
+    display: block;
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    font-size: 13px;
+    letter-spacing: 0;
+    margin-top: 7px;
+}
+
+.letter p {
+    direction: rtl;
+    text-align: right;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 2.8;
+    margin-bottom: 22px;
+}
+
+.letter .signature {
+    text-align: left;
+    color: var(--blue);
+    font-weight: 500;
+    margin-top: 35px;
+}
+
+/* Quote */
+
+.quote {
+    text-align: center;
+    color: var(--blue);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-style: italic;
+    line-height: 1.8;
+    margin: 65px 10px;
+}
+
+.quote .fa {
+    display: block;
+    font-family: 'Vazirmatn', sans-serif;
+    font-style: normal;
+    font-size: 14px;
+    color: var(--orange);
+    margin-top: 12px;
+}
+
+/* Wishes */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    color: var(--blue);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 1.7;
+}
+
+.section-heading .fa {
+    direction: rtl;
+    color: var(--orange);
+    font-size: 15px;
+}
+
+.section-heading p {
+    color: #888078;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.wishes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 65px;
+}
+
+.wish {
+    background: var(--paper);
+    border: 1px solid #e8ddcc;
+    padding: 23px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.wish:hover {
+    transform: translateY(-3px);
+    border-color: var(--orange);
+}
+
+.wish summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.wish summary::-webkit-details-marker {
+    display: none;
+}
+
+.wish-number {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.wish h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--blue);
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.wish .fa {
+    display: block;
+    direction: rtl;
+    text-align: left;
+    color: var(--orange);
+    font-size: 13px;
+}
+
+.wish summary::after {
+    content: "+";
+    float: right;
+    color: var(--orange);
+    font-size: 20px;
+    margin-top: -50px;
+}
+
+.wish[open] summary::after {
+    content: "−";
+}
+
+.wish-content {
+    border-top: 1px solid #e8ddcc;
+    padding-top: 15px;
+    margin-top: 18px;
+    direction: rtl;
+    text-align: right;
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+/* Footer */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #d8cdbb;
+    padding-top: 20px;
+    margin-bottom: 20px;
+    font-size: 11px;
+}
+
+.footer a {
+    text-decoration: none;
+    color: white;
+    background: var(--blue);
+    padding: 13px 22px;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    transition: .3s;
+    text-align: center;
+}
+
+.footer a:hover {
+    background: var(--orange);
+}
+
+.footer a .fa {
+    display: block;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0;
+    margin-top: 5px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 55px 5px 35px;
+    }
+
+    .letter {
+        padding: 35px 25px;
+    }
+
+    .letter p {
+        font-size: 14px;
+        line-height: 2.6;
+    }
+
+    .wishes {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="topbar">
+    <span>THE TORANJ ARCHIVE</span>
+    <span>02 / 08</span>
+</header>
+
+<section class="hero">
+
+    <div class="eyebrow">
+        A NEW CHAPTER
+        <br>
+        <span class="fa">فصلی تازه</span>
+    </div>
+
+    <h1>
+        TWENTY<br>
+        & BEYOND
+    </h1>
+
+    <div class="persian-title">
+        بیست‌سالگی و فراتر از اون
+    </div>
+
+    <p class="subtitle">
+        Here's to everything you haven't become yet.
+    </p>
+
+</section>
+
+<section class="letter">
+
+    <div class="letter-content">
+
+        <div class="letter-label">
+            TO THE GIRL TURNING TWENTY
+            <span class="fa">برای دختری که بیست‌ساله می‌شه</span>
+        </div>
+
+        <p>ترنج عزیزم،</p>
+
+        <p>
+            می‌دونی، بیست‌سالگی از اون سن‌هایی به نظر میاد که آدم نمی‌دونه دقیقاً چه حسی باید بهش داشته باشه. یه جور ایستادن بین گذشته و آینده؛ جایی که هنوز کلی رؤیا برای دنبال کردن داری، کلی تجربه‌ی تازه در انتظارتن و کلی از خودت هست که قراره توی سال‌های بعد بشناسیشون.
+        </p>
+
+        <p>
+            نمی‌دونم وقتی به بیست‌سالگی فکر می‌کنی، چه چیزهایی توی ذهنت می‌گذره یا برای سال‌های پیش روت چه برنامه‌هایی داری، اما یه چیزی رو خوب می‌دونم: تو از اون آدم‌هایی هستی که دلم می‌خواد دنیا فرصت‌های زیادی برای درخشیدن بهشون بده.
+        </p>
+
+        <p>
+            امیدوارم هیچ‌وقت اون جسارتی رو که برای دنبال کردن خواسته‌هات داری از دست ندی. امیدوارم همیشه برای رؤیاهای بزرگت جا داشته باشی و هیچ‌وقت به خاطر سخت بودن مسیر، از چیزی که واقعاً می‌خوای دست نکشی.
+        </p>
+
+        <p>
+            امیدوارم در کنار تمام موفقیت‌هایی که به دست میاری، آدم‌هایی رو هم پیدا کنی که بتونی کنارشون خودت باشی؛ آدم‌هایی که لازم نباشه براشون توضیح بدی چرا بعضی روزها ساکتی، چرا برای یه اتفاق کوچیک این‌قدر ذوق کردی یا چرا چیزی برات مهمه.
+        </p>
+
+        <p>
+            دلم می‌خواد کلی جای جدید ببینی، چیزهای تازه یاد بگیری، تجربه‌هایی داشته باشی که حتی تصورشون رو هم نمی‌کردی و خاطراتی بسازی که چند سال دیگه با یادآوریشون لبخند بزنی.
+        </p>
+
+        <p>
+            و بیشتر از همه، امیدوارم در تمام این سال‌ها، خودت رو فراموش نکنی. همون دختری که می‌تونه برای رسیدن به خواسته‌هاش محکم و جسور باشه و چند لحظه بعد، برای خوشحالی یکی دیگه از ته دل ذوق کنه.
+        </p>
+
+        <p>
+            نمی‌دونم ده سال دیگه کجایی، مشغول چه کاری هستی یا چه آدمی شدی؛ اما امیدوارم وقتی به بیست‌سالگیت نگاه می‌کنی، از دختری که بودی راضی باشی و بدونی چقدر برای رسیدن به زندگی‌ای که می‌خواستی تلاش کردی.
+        </p>
+
+        <p>
+            زاد روزت خجسته و پرنور، گرون‌زاده.
+        </p>
+
+        <p>
+            دوستت دارم.
+        </p>
+
+        <p>
+            موندگارم شو.
+        </p>
+
+        <p class="signature">
+            با تمام مهر،<br>
+            یگانه ♡
+        </p>
+
+    </div>
+
+</section>
+
+<div class="quote">
+    Your twenties are not a race.
+    <br>
+    They're a thousand little beginnings.
+    <span class="fa">
+        دهه‌ی بیست زندگی مسابقه نیست؛ هزار شروع کوچیکه.
+    </span>
+</div>
+
+<section class="section-heading">
+
+    <h2>
+        20 Wishes for Your Twenties
+    </h2>
+
+    <div class="fa">
+        بیست آرزو برای دهه‌ی بیست زندگیت
+    </div>
+
+    <p>
+        A little something for every year ahead.
+    </p>
+
+</section>
+
+<section class="wishes">
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">01 / DREAMS</span>
+        <h3>Big dreams</h3>
+        <span class="fa">رؤیاهای بزرگ</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم هیچ‌وقت برای خواستن چیزهای بزرگ، خودت رو کوچیک نبینی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">02 / COURAGE</span>
+        <h3>Endless courage</h3>
+        <span class="fa">شجاعت بی‌پایان</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم همیشه اون‌قدر شجاع باشی که برای چیزی که می‌خوای قدم برداری.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">03 / LOVE</span>
+        <h3>A love that feels safe</h3>
+        <span class="fa">عشقی که در اون احساس امنیت کنی</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم عشقی رو تجربه کنی که مجبور نباشی برای دوست داشته شدن، خودت رو تغییر بدی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">04 / FRIENDSHIP</span>
+        <h3>People who stay</h3>
+        <span class="fa">آدم‌هایی که می‌مونن</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم دور و برت پر از آدم‌هایی باشه که بودنشون آرامش باشه، نه دغدغه.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">05 / TRAVEL</span>
+        <h3>Places you've never seen</h3>
+        <span class="fa">جاهایی که هنوز ندیدی</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم به شهرها و کشورهایی سفر کنی که مدت‌هاست توی ذهنت بهشون فکر می‌کنی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">06 / SUCCESS</span>
+        <h3>Earned success</h3>
+        <span class="fa">موفقیتی که براش تلاش کردی</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم یه روز به عقب نگاه کنی و از تمام قدم‌هایی که برای ساختن زندگیت برداشتی، به خودت افتخار کنی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">07 / LAUGHTER</span>
+        <h3>Uncontrollable laughter</h3>
+        <span class="fa">خنده‌های از ته دل</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم اون‌قدر بخندی که حتی یادت بره اولش سر چی می‌خندیدی!
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">08 / PEACE</span>
+        <h3>A peaceful mind</h3>
+        <span class="fa">ذهنی آروم</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم روزهایی داشته باشی که ذهنت از نگرانی‌های بی‌پایان خالی باشه.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">09 / ADVENTURE</span>
+        <h3>Unexpected adventures</h3>
+        <span class="fa">ماجراجویی‌های غیرمنتظره</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم زندگی گاهی تو رو به جاهایی ببره که حتی فکرش رو هم نمی‌کردی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">10 / GROWTH</span>
+        <h3>Beautiful growth</h3>
+        <span class="fa">رشد کردن و شکوفا شدن</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم هر سال بیشتر از قبل خودت رو بشناسی و به آدمی که هستی نزدیک‌تر بشی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">11 / MEMORIES</span>
+        <h3>Unforgettable memories</h3>
+        <span class="fa">خاطرات فراموش‌نشدنی</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم خاطراتی بسازی که حتی سال‌ها بعد، با یادآوریشون لبخند بزنی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">12 / MUSIC</span>
+        <h3>Songs for every season</h3>
+        <span class="fa">آهنگ‌هایی برای هر فصل زندگی</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم همیشه آهنگی پیدا بشه که درست همون چیزی رو بگه که نمی‌تونی به زبون بیاری.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">13 / OPPORTUNITY</span>
+        <h3>Doors opening</h3>
+        <span class="fa">درهایی که به روت باز می‌شن</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم فرصت‌هایی سر راهت قرار بگیرن که حتی از چیزی که تصور می‌کردی بهتر باشن.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">14 / SELF-LOVE</span>
+        <h3>Being proud of yourself</h3>
+        <span class="fa">به خودت افتخار کردن</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم خودت رو فقط در روزهای موفقیت دوست نداشته باشی؛ حتی در روزهای سخت هم هوای خودت رو داشته باشی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">15 / DISCOVERY</span>
+        <h3>New things to discover</h3>
+        <span class="fa">چیزهای تازه برای کشف کردن</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم کنجکاوی و اشتیاقت به کشف دنیا هیچ‌وقت تموم نشه.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">16 / KINDNESS</span>
+        <h3>Kindness returned</h3>
+        <span class="fa">مهربونی‌ای که به خودت برمی‌گرده</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم همون‌قدر که برای آدم‌های اطرافت مهربونی، از دیگران هم مهربونی ببینی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">17 / SURPRISES</span>
+        <h3>Beautiful surprises</h3>
+        <span class="fa">غافلگیری‌های قشنگ</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم زندگی بارها با اتفاقات خوبی غافلگیرت کنه.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">18 / FREEDOM</span>
+        <h3>The freedom to choose</h3>
+        <span class="fa">آزادی انتخاب کردن</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم همیشه این فرصت رو داشته باشی که مسیر زندگی خودت رو انتخاب کنی.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">19 / HAPPINESS</span>
+        <h3>Ordinary happiness</h3>
+        <span class="fa">خوشحالی‌های معمولی</span>
+    </summary>
+    <div class="wish-content">
+        امیدوارم از صبح‌های آروم، عصرهای بارونی و اتفاقات کوچیکی که زندگی رو قشنگ می‌کنن لذت ببری.
+    </div>
+</details>
+
+<details class="wish">
+    <summary>
+        <span class="wish-number">20 / EVERYTHING</span>
+        <h3>A life that feels like yours</h3>
+        <span class="fa">زندگی‌ای که واقعاً مال خودته</span>
+    </summary>
+    <div class="wish-content">
+        و در آخر، امیدوارم زندگی‌ای بسازی که وقتی بهش نگاه می‌کنی، با تمام وجودت بگی: این همون چیزیه که می‌خواستم.
+    </div>
+</details>
+
+</section>
+
+<footer class="footer">
+
+    <span>THE TORANJ ARCHIVE · 2026</span>
+
+    <a href="story.html">
+        NEXT PAGE →
+        <span class="fa">صفحه‌ی بعد</span>
+    </a>
+
+</footer>
+
+</div>
+
+</body>
+  </html>
