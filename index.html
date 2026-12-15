@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Toranj | The Toranj Archive</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@300;400&display=swap');
+
+:root {
+    --cream: #f7f1e7;
+    --paper: #fffaf2;
+    --blue: #344f70;
+    --orange: #d98250;
+    --brown: #82786b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+.page {
+    width: 100%;
+    max-width: 850px;
+    min-height: 650px;
+    background: var(--paper);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 30px;
+    border: 1px solid #e8ddcc;
+    box-shadow: 0 15px 50px rgba(80, 65, 45, 0.08);
+}
+
+/* Decorative border */
+
+.page::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid #e7d9c7;
+    pointer-events: none;
+}
+
+/* Lace ribbon */
+
+.lace-ribbon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 55px;
+
+    background-color: #e8c9bc;
+
+    background-image:
+        radial-gradient(circle, transparent 48%, #fff8f0 51%, #fff8f0 58%, transparent 61%),
+        radial-gradient(circle, #fff8f0 20%, transparent 23%);
+
+    background-size: 15px 15px, 15px 15px;
+    background-position: 0 0, 7px 7px;
+
+    border-bottom: 2px solid #d5afa0;
+    opacity: 0.9;
+}
+
+/* Ribbon bow */
+
+.bow {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 35px;
+    z-index: 2;
+}
+
+.bow::before,
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 27px;
+    background: #d9a99a;
+    border: 1px solid #c99181;
+    border-radius: 80% 15% 80% 15%;
+}
+
+.bow::before {
+    left: 0;
+    transform: rotate(20deg);
+}
+
+.bow::after {
+    right: 0;
+    transform: scaleX(-1) rotate(20deg);
+}
+
+.bow-center {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #c58f80;
+    border-radius: 50%;
+    top: 9px;
+    left: 26px;
+    z-index: 3;
+}
+
+/* Content */
+
+.content {
+    max-width: 620px;
+    position: relative;
+    z-index: 4;
+}
+
+.archive-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--orange);
+    margin-bottom: 55px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    color: var(--blue);
+    font-size: clamp(35px, 7vw, 61px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.description {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 2;
+    color: var(--brown);
+    font-style: italic;
+    max-width: 540px;
+    margin: 0 auto 38px;
+}
+
+.divider {
+    width: 55px;
+    height: 1px;
+    background: var(--orange);
+    margin: 0 auto 35px;
+}
+
+.enter-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: var(--blue);
+    padding: 15px 35px;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.enter-btn:hover {
+    background: var(--orange);
+    transform: translateY(-4px);
+}
+
+.bottom-note {
+    position: absolute;
+    bottom: 38px;
+    font-family: 'Playfair Display', serif;
+    color: #a69a8b;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+    .page {
+        min-height: 600px;
+        padding: 75px 28px;
+    }
+
+    .archive-name {
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 45px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .bottom-note {
+        font-size: 9px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="lace-ribbon"></div>
+
+    <div class="bow">
+        <div class="bow-center"></div>
+    </div>
+
+    <main class="content">
+
+        <div class="archive-name">
+            THE TORANJ ARCHIVE
+        </div>
+
+        <h1>
+            Have You Ever Met<br>
+            Someone Like Her?
+        </h1>
+
+        <p class="description">
+            She's ambitious, fearless, thoughtful, and full of life.
+            But somehow, none of these words seem enough to describe her.
+        </p>
+
+        <div class="divider"></div>
+
+        <a href="girl.html" class="enter-btn">
+            GET TO KNOW HER →
+        </a>
+
+    </main>
+
+    <div class="bottom-note">
+        A LITTLE WORLD MADE JUST FOR YOU · 2026
+    </div>
+
+</div>
+
+</body>
+  </html>
