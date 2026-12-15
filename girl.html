@@ -63,6 +63,15 @@ h1 {
     color: var(--blue);
     font-size: clamp(40px, 8vw, 68px);
     line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.persian-title {
+    direction: rtl;
+    font-family: 'Vazirmatn', sans-serif;
+    color: var(--orange);
+    font-size: 19px;
+    font-weight: 400;
     margin-bottom: 20px;
 }
 
@@ -105,6 +114,16 @@ h1 {
     text-align: left;
 }
 
+.letter-label .fa {
+    display: block;
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    text-align: left;
+    letter-spacing: 0;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
 .letter p {
     direction: rtl;
     text-align: right;
@@ -135,7 +154,18 @@ h1 {
     color: var(--blue);
     font-family: 'Playfair Display', serif;
     font-size: 25px;
-    margin-bottom: 25px;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.section-title .fa {
+    display: block;
+    direction: rtl;
+    font-family: 'Vazirmatn', sans-serif;
+    color: var(--orange);
+    font-size: 16px;
+    font-weight: 400;
+    margin-top: 5px;
 }
 
 .cards {
@@ -163,6 +193,17 @@ h1 {
     color: var(--blue);
     font-size: 19px;
     margin-bottom: 10px;
+}
+
+.card .fa {
+    display: block;
+    direction: rtl;
+    text-align: left;
+    font-family: 'Vazirmatn', sans-serif;
+    color: var(--orange);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 12px;
 }
 
 .card p {
@@ -195,10 +236,19 @@ h1 {
     font-family: 'Playfair Display', serif;
     letter-spacing: 1px;
     transition: .3s;
+    text-align: center;
 }
 
 .footer a:hover {
     background: var(--orange);
+}
+
+.footer a .fa {
+    display: block;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0;
+    margin-top: 5px;
 }
 
 @media(max-width:600px) {
@@ -223,6 +273,10 @@ h1 {
         padding: 55px 5px 35px;
     }
 
+    .persian-title {
+        font-size: 17px;
+    }
+
     .footer {
         gap: 10px;
     }
@@ -241,12 +295,22 @@ h1 {
 
 <section class="hero">
 
-    <div class="eyebrow">A LITTLE PORTRAIT</div>
+    <div class="eyebrow">
+        A LITTLE PORTRAIT
+        <br>
+        <span style="font-family:'Vazirmatn'; letter-spacing:0;">
+            یک پرتره‌ی کوچک
+        </span>
+    </div>
 
     <h1>
         THE GIRL<br>
         BEHIND THE NAME
     </h1>
+
+    <div class="persian-title">
+        دختری پشت این نام
+    </div>
 
     <p class="subtitle">
         Some people are simply more than words can hold.
@@ -260,6 +324,7 @@ h1 {
 
         <div class="letter-label">
             A NOTE ABOUT HER
+            <span class="fa">چند خط درباره‌ی او</span>
         </div>
 
         <p>
@@ -317,28 +382,45 @@ h1 {
     more than words can hold.
 </div>
 
-<h2 class="section-title">A Few Things That Make Her, Her</h2>
+<h2 class="section-title">
+    A Few Things That Make Her, Her
+    <span class="fa">
+        چند ویژگی که ترنج رو ترنج می‌کنن
+    </span>
+</h2>
 
 <section class="cards">
 
     <div class="card" onclick="toggleCard(this)">
         <h3>01. THE DREAMER</h3>
-        <p>جسارت دنبال کردن رؤیاهاش و نترسیدن از خواسته‌هاش.</p>
+        <span class="fa">رؤیاپرداز</span>
+        <p>
+            جسارت دنبال کردن رؤیاهاش و نترسیدن از خواسته‌هاش.
+        </p>
     </div>
 
     <div class="card" onclick="toggleCard(this)">
         <h3>02. THE LISTENER</h3>
-        <p>درک کردن جزئیاتی که شاید از چشم بقیه پنهون بمونن.</p>
+        <span class="fa">شنونده‌ی همدل</span>
+        <p>
+            درک کردن جزئیاتی که شاید از چشم بقیه پنهون بمونن.
+        </p>
     </div>
 
     <div class="card" onclick="toggleCard(this)">
         <h3>03. THE FIGHTER</h3>
-        <p>سرسختی و ادامه دادن حتی وقتی مسیر آسون نیست.</p>
+        <span class="fa">مبارز</span>
+        <p>
+            سرسختی و ادامه دادن حتی وقتی مسیر آسون نیست.
+        </p>
     </div>
 
     <div class="card" onclick="toggleCard(this)">
         <h3>04. THE JOYFUL SOUL</h3>
-        <p>ذوق کردن برای خوشحالی دیگران، درست مثل خوشحالی خودش.</p>
+        <span class="fa">روحِ سرشار از شادی</span>
+        <p>
+            ذوق کردن برای خوشحالی دیگران، درست مثل خوشحالی خودش.
+        </p>
     </div>
 
 </section>
@@ -349,7 +431,7 @@ h1 {
 
     <a href="twenty.html">
         NEXT PAGE →
-
+        <span class="fa">صفحه‌ی بعد</span>
     </a>
 
 </footer>
@@ -363,4 +445,4 @@ function toggleCard(card) {
 </script>
 
 </body>
-  </html>
+    </html>
