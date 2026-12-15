@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>How It All Started | The Toranj Archive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f8f3e9;
+    --paper: #fffdf7;
+    --blue: #526d85;
+    --dark-blue: #30495f;
+    --orange: #d58b57;
+    --text: #45413d;
+    --muted: #91877d;
+    --line: #e8dfd1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    line-height: 2.2;
+    padding: 25px 16px 50px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.top {
+    text-align: center;
+    margin: 25px 0 35px;
+}
+
+.page-number {
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 13px;
+    letter-spacing: 4px;
+    direction: ltr;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 7vw, 52px);
+    color: var(--dark-blue);
+    direction: ltr;
+    line-height: 1.3;
+    margin-top: 15px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 18px;
+}
+
+.paper {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(25px, 6vw, 55px);
+    position: relative;
+    box-shadow: 0 12px 35px rgba(80, 65, 45, 0.06);
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--orange);
+    opacity: .7;
+}
+
+.opening {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.opening span {
+    display: block;
+    font-size: 13px;
+    color: var(--orange);
+    margin-bottom: 8px;
+}
+
+.opening h2 {
+    font-size: 23px;
+    color: var(--dark-blue);
+    font-weight: 600;
+}
+
+.letter-intro {
+    margin-bottom: 35px;
+}
+
+.letter-intro p,
+.story-section p {
+    font-size: 14px;
+    font-weight: 400;
+    text-align: justify;
+    margin-bottom: 17px;
+}
+
+.letter-intro p {
+    line-height: 2.5;
+}
+
+.date-section {
+    margin: 38px 0;
+    padding: 0 18px 22px 0;
+    border-right: 2px solid var(--line);
+    position: relative;
+}
+
+.date-section::before {
+    content: "";
+    position: absolute;
+    right: -7px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+}
+
+.date-en {
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 13px;
+    direction: ltr;
+    text-align: right;
+    letter-spacing: 1px;
+}
+
+.date-fa {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark-blue);
+    margin: 5px 0 13px;
+}
+
+.story-section p {
+    line-height: 2.4;
+}
+
+.highlight {
+    background: #f3eee3;
+    border-right: 3px solid var(--orange);
+    padding: 17px 20px;
+    margin: 25px 0;
+    font-size: 14px;
+    line-height: 2.3;
+    color: var(--dark-blue);
+}
+
+.final-note {
+    text-align: center;
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px dashed var(--line);
+}
+
+.final-note p {
+    font-size: 15px;
+    line-height: 2.5;
+}
+
+.final-note .stay {
+    color: var(--blue);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 22px 0;
+}
+
+.signature {
+    color: var(--orange);
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.footer-note {
+    text-align: center;
+    margin: 30px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--muted);
+    direction: ltr;
+    letter-spacing: 1px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--dark-blue);
+    border: 1px solid #d9cdbd;
+    padding: 11px 17px;
+    font-size: 12px;
+    transition: .3s;
+    background: rgba(255,255,255,.35);
+}
+
+.navigation a:hover {
+    background: var(--dark-blue);
+    color: white;
+}
+
+.navigation .next {
+    margin-right: auto;
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 15px 11px 35px;
+    }
+
+    .paper {
+        padding: 27px 21px;
+    }
+
+    .letter-intro p,
+    .story-section p {
+        font-size: 13px;
+    }
+
+    .navigation a {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="top">
+        <div class="page-number">04 / 08</div>
+
+        <h1 class="main-title">HOW IT ALL STARTED</h1>
+
+        <div class="subtitle">از کجا شروع شد؟</div>
+
+        <p class="description">
+            Every friendship has a beginning. Here's ours.
+            <br>
+            هر دوستی، یک نقطه‌ی شروع داره؛ این هم داستان ماست.
+        </p>
+    </header>
+
+
+    <main class="paper">
+
+        <div class="opening">
+            <span>A STORY WORTH KEEPING</span>
+            <h2>یه پیام ساده، یه دوستی موندگار</h2>
+        </div>
+
+
+        <div class="letter-intro">
+
+            <p>
+                ترنج عزیزم،
+            </p>
+
+            <p>
+                اگه بخوام از اولِ اولِ ماجرا شروع کنم، باید برگردم به روزهایی که هنوز دوست نبودیم؛ روزهایی که من فقط خواننده‌ی رمانت بودم و از خوندن نوشته‌هات لذت می‌بردم.
+            </p>
+
+            <p>
+                اون موقع فکرش رو هم نمی‌کردم دختری که نوشته‌هاش رو دنبال می‌کنم، یه روز تبدیل بشه به یکی از آدم‌های مهم زندگی‌م. چند ماهی گذشت، شاید حتی نزدیک به یک سال، و کم‌کم دیگه پارت جدیدی از رمانت منتشر نکردی. داستان نیمه‌کاره موند و تو هم انگار ناپدید شدی.
+            </p>
+
+            <p>
+                من اما هنوز دلم می‌خواست بدونم کجایی و چه اتفاقی برات افتاده. تا اینکه یه روز، کاملاً اتفاقی، آیدی پی‌وی‌ات رو پیدا کردم.
+            </p>
+
+            <p>
+                راستش رو بخوای، کلی با خودم کلنجار رفتم که پیام بدم یا نه. نگران بودم از اینکه بدون اجازه وارد حریم خصوصیت بشم و شاید از پیامم ناراحت بشی. ولی بالاخره پیام دادم و تو برخلاف تمام نگرانی‌های من، خیلی خوب و مهربون جواب دادی.
+            </p>
+
+            <p>
+                و همین‌قدر ساده، چیزی شروع شد که اون روز هیچ‌کدوممون نمی‌دونستیم قراره تا کجا ادامه پیدا کنه.
+            </p>
+
+        </div>
+
+
+        <section class="date-section">
+
+            <div class="date-en">JUNE 3, 2022</div>
+            <div class="date-fa">۳ خرداد ۱۴۰۱</div>
+
+            <div class="story-section">
+
+                <p>
+                    این تاریخ برای من فقط یه روز معمولی توی تقویم نیست. روزیه که یه پیام ساده، از دل یه آشنایی مجازی، تبدیل شد به شروع دوستی ما.
+                </p>
+
+                <p>
+                    از اون روز به بعد، کم‌کم بیشتر از هم شناختیم، حرف زدیم و جایی توی زندگی هم پیدا کردیم. شاید اون روز نمی‌دونستیم قراره چه خاطراتی بسازیم، اما حالا وقتی به عقب نگاه می‌کنم، خوشحالم که اون پیام رو فرستادم.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="date-section">
+
+            <div class="date-en">NOWRUZ 2024</div>
+            <div class="date-fa">نوروز ۱۴۰۳؛ اولین دیدار</div>
+
+            <div class="story-section">
+
+                <p>
+                    یکی از قشنگ‌ترین اتفاقات دوستی ما، اولین باری بود که بعد از سال تحویل، همراه خانواده‌ات اومدی جلوی در خونه‌مون؛ فقط برای اینکه من رو ببینی.
+                </p>
+
+                <p>
+                    تصور کن کسی که تا اون روز فقط از پشت صفحه‌ی گوشی می‌شناختیش، حالا درست جلوی در خونه‌ات ایستاده. برای من دیدن چهره‌ات، موهای فرفری‌ات و واقعی بودن تمام چیزهایی که تا اون موقع فقط توی ذهنم تصور کرده بودم، حس عجیبی داشت.
+                </p>
+
+                <p>
+                    وقتی در رو باز کردم، واقعاً نفسم بند اومد. یهو پریدم بغلت و اون‌قدر محکم فشارِت دادم که احتمالاً خودمم نفهمیدم دقیقاً دارم چی کار می‌کنم!
+                </p>
+
+                <p>
+                    حتی یادم رفت دعوتت کنم بیای داخل خونه! تو اومدی توی حیاط، با هم عکس گرفتیم و بعد هم رفتی.
+                </p>
+
+                <div class="highlight">
+                    بعضی لحظه‌ها خیلی کوتاهن، اما تا مدت‌ها توی ذهن آدم می‌مونن. اولین دیدار ما برای من یکی از همون لحظه‌هاست.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="date-section">
+
+            <div class="date-en">SEPTEMBER 15, 2024</div>
+            <div class="date-fa">۲۵ شهریور ۱۴۰۳؛ یک روز به‌یادموندنی</div>
+
+            <div class="story-section">
+
+                <p>
+                    این بار قرار بود توی پاساژ اکومال کرج همدیگه رو ببینیم. خانواده‌هامون هم با هم آشنا شدن و ما فرصت بیشتری داشتیم که کنار هم وقت بگذرونیم.
+                </p>
+
+                <p>
+                    اون روز تو بهم تابلوی صبر و کتاب آلبر کامو رو هدیه دادی و من هم برات دستبند آورده بودم.
+                </p>
+
+                <p>
+                    شاید هدیه‌ها به‌تنهایی چیزهای کوچیکی به نظر بیان، اما برای من ارزششون به این بود که از طرف تو بودن؛ یادگاری‌هایی از روزی که حالا بخشی از خاطرات مشترکمونه.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="date-section">
+
+            <div class="date-en">NOWRUZ 2025</div>
+            <div class="date-fa">نوروز ۱۴۰۴؛ یک فصل دیگه</div>
+
+            <div class="story-section">
+
+                <p>
+                    نوروز سال بعد، این بار همراه خانواده‌ات برای مهمونی اومدی خونه‌مون. دیدنت دیگه مثل دفعه‌ی اول غریبه و عجیب نبود؛ حالا تو همون دوستی بودی که مدت‌ها بود بخشی از زندگی من شده بود.
+                </p>
+
+                <p>
+                    اون روز برام کتاب شعر هدیه آوردی؛ هدیه‌ای که در واقع برای تولدم بود. یه یادگاری دیگه از تو که به خاطرات قبلی اضافه شد.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="date-section">
+
+            <div class="date-en">AND THEN, LIFE HAPPENED</div>
+            <div class="date-fa">و بعد، زندگی جریان پیدا کرد...</div>
+
+            <div class="story-section">
+
+                <p>
+                    توی این سال‌ها اتفاقات زیادی افتاد. تو وارد رابطه شدی و من از ته دل برات خوشحال بودم. هر دومون کنکور دادیم، از مدرسه فارغ‌التحصیل شدیم و کم‌کم وارد مرحله‌ی تازه‌ای از زندگی‌مون شدیم.
+                </p>
+
+                <p>
+                    تو وارد دانشگاه شدی و رشته‌ای رو قبول شدی که دوستش داشتی. من هم بالاخره وارد دانشگاه شدم و به رشته‌ی موردعلاقه‌ام رسیدم.
+                </p>
+
+                <p>
+                    روزهای سختی هم داشتیم؛ از روزهای پرتنش و اعتراضات گرفته تا لحظه‌هایی که شاید هیچ‌کدوممون حال خوبی نداشتیم. اما چیزی که برای من ارزشمنده اینه که توی بخشی از این مسیر، کنار هم بودیم.
+                </p>
+
+                <p>
+                    مخصوصاً توی یکی از سخت‌ترین لحظه‌های زندگی من، تو اونجا بودی. بهم گوش دادی، اشک‌هام رو شنیدی و اجازه دادی بدون اینکه لازم باشه همه‌چیز رو توضیح بدم، حرف بزنم.
+                </p>
+
+                <p>
+                    شاید همیشه نتونیم کنار هم باشیم یا از تمام اتفاقات زندگی هم باخبر باشیم، اما بعضی حضورها حتی از فاصله هم احساس می‌شن.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <div class="final-note">
+
+            <p>
+                وقتی به تمام این سال‌ها فکر می‌کنم، می‌بینم دوستی ما از یه اتفاق خیلی ساده شروع شد؛ از خوندن یه رمان، پیدا کردن یه آیدی و فرستادن یه پیام.
+            </p>
+
+            <p>
+                اما حالا پشت اون پیام، کلی خاطره، حرف، خنده، نگرانی، هدیه و لحظه‌هایی هست که هیچ‌کدومشون رو نمی‌شه با یه تاریخ یا چند تا عکس خلاصه کرد.
+            </p>
+
+            <p>
+                خوشحالم که اون روز پیام دادم. خوشحالم که جواب دادی و خوشحالم که توی این سال‌ها، فرصت شناختن و داشتن دوستی مثل تو رو پیدا کردم.
+            </p>
+
+            <p>
+                و امیدوارم هنوز کلی فصل نانوشته پیش رومون باشه.
+            </p>
+
+            <p class="stay">
+                موندگارم شو و بمون برام، گرون‌زاده. =)
+            </p>
+
+            <div class="signature">
+                با تمام مهر،
+                <br>
+                یگانه ♡
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <div class="footer-note">
+        SOME STORIES ARE MEANT TO STAY.
+    </div>
+
+
+    <nav class="navigation">
+
+        <a href="twenty.html">
+            ← PREVIOUS PAGE
+            <br>
+            صفحه‌ی قبلی
+        </a>
+
+        <a class="next" href="memories.html">
+            NEXT PAGE →
+            <br>
+            صفحه‌ی بعدی
+        </a>
+
+    </nav>
+
+</div>
+
+</body>
+  </html>
