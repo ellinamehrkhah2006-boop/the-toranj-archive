@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>One Last Thing | The Toranj Archive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f8f3e9;
+    --paper: #fffdf7;
+    --blue: #526d85;
+    --dark-blue: #30495f;
+    --orange: #d58b57;
+    --text: #45413d;
+    --muted: #91877d;
+    --line: #e8dfd1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    padding: 25px 16px 50px;
+    line-height: 2;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin: 30px 0 40px;
+}
+
+.page-number {
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 13px;
+    letter-spacing: 4px;
+    direction: ltr;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-blue);
+    font-size: clamp(35px, 7vw, 55px);
+    direction: ltr;
+    line-height: 1.3;
+    margin-top: 15px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.intro {
+    max-width: 570px;
+    margin: 22px auto 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2.3;
+}
+
+/* MAIN PAPER */
+
+.archive {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(25px, 6vw, 55px);
+    box-shadow: 0 12px 35px rgba(80, 65, 45, 0.06);
+}
+
+.archive-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.archive-heading span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 12px;
+    letter-spacing: 3px;
+    direction: ltr;
+}
+
+.archive-heading h2 {
+    color: var(--dark-blue);
+    font-size: 19px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* ENVELOPES GRID */
+
+.envelopes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.envelope {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.envelope-art {
+    position: relative;
+    height: 125px;
+    background: #e9e3d7;
+    border: 1px solid #d8cbb9;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .3s ease;
+}
+
+.envelope:nth-child(3n + 2) .envelope-art {
+    background: #e5eaf0;
+    border-color: #cbd6df;
+}
+
+.envelope:nth-child(3n) .envelope-art {
+    background: #f2e5d8;
+    border-color: #e5cdb8;
+}
+
+.envelope:not(.locked):hover .envelope-art {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(60, 50, 40, .1);
+}
+
+.envelope-art::before {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    width: 110%;
+    height: 110px;
+    background: rgba(255,255,255,.25);
+    transform: rotate(45deg);
+    border-top: 1px solid rgba(120,100,80,.15);
+}
+
+.envelope-number {
+    position: relative;
+    z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--dark-blue);
+    letter-spacing: 2px;
+}
+
+.stamp {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    border: 1px solid rgba(70,80,90,.35);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 11px;
+    color: var(--blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bow {
+    position: absolute;
+    bottom: 12px;
+    z-index: 3;
+    color: var(--orange);
+    font-size: 24px;
+}
+
+.envelope-name {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-blue);
+    font-size: 15px;
+    margin-top: 12px;
+    direction: ltr;
+    line-height: 1.5;
+}
+
+.envelope-month {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* LOCKED ENVELOPES */
+
+.locked {
+    cursor: not-allowed;
+}
+
+.locked .envelope-art {
+    background: #e8e3dc !important;
+    border-color: #d1c8bd !important;
+}
+
+.locked .envelope-number {
+    color: #aaa39a;
+}
+
+.locked .bow {
+    color: #9c9185;
+}
+
+.locked .envelope-name {
+    color: #928a80;
+}
+
+.lock-label {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* LETTER MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(35, 44, 52, .68);
+    padding: 20px;
+    overflow-y: auto;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.letter {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: clamp(25px, 6vw, 50px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+    animation: openLetter .35s ease;
+}
+
+@keyframes openLetter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.letter-month {
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 12px;
+    letter-spacing: 3px;
+    direction: ltr;
+    text-align: center;
+}
+
+.letter-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-blue);
+    font-size: 25px;
+    text-align: center;
+    direction: ltr;
+    margin-top: 8px;
+}
+
+.letter-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+}
+
+.letter-body {
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 2.5;
+    color: var(--text);
+    text-align: right;
+}
+
+.letter-end {
+    text-align: center;
+    color: var(--orange);
+    font-family: 'Playfair Display', serif;
+    margin-top: 30px;
+    font-size: 14px;
+    direction: ltr;
+}
+
+/* LOCK MESSAGE */
+
+.lock-message {
+    display: none;
+    text-align: center;
+    padding: 35px 20px;
+    background: #f5f0e7;
+    border: 1px dashed #d8cbb9;
+    margin-top: 30px;
+}
+
+.lock-message.show {
+    display: block;
+}
+
+.lock-message .lock-icon {
+    font-size: 32px;
+    color: var(--orange);
+}
+
+.lock-message h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-blue);
+    font-size: 20px;
+    direction: ltr;
+    margin: 10px 0;
+}
+
+.lock-message p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+/* CLOSING */
+
+.closing {
+    text-align: center;
+    margin: 50px 10px 10px;
+    padding-top: 30px;
+    border-top: 1px dashed var(--line);
+}
+
+.closing .english {
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 17px;
+    direction: ltr;
+}
+
+.closing p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 2.3;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    direction: ltr;
+    margin: 30px 0;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--dark-blue);
+    border: 1px solid #d9cdbd;
+    padding: 10px 15px;
+    font-size: 11px;
+    background: rgba(255,255,255,.35);
+    transition: .3s;
+}
+
+.navigation a:hover {
+    background: var(--dark-blue);
+    color: white;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    .envelopes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 12px;
+    }
+
+    .envelope-art {
+        height: 110px;
+    }
+
+    .envelope-name {
+        font-size: 13px;
+    }
+}
+
+@media(max-width: 380px) {
+    .envelopes {
+        grid-template-columns: 1fr;
+    }
+
+    .envelope-art {
+        height: 120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+    <div class="page-number">07 / 08</div>
+    <h1 class="title">ONE LAST THING...</h1>
+    <div class="subtitle">یه چیز دیگه...</div>
+
+    <p class="intro">
+        Twelve letters, one for each month.
+        <br>
+        دوازده نامه، برای دوازده ماه از بیست‌سالگی تو.
+    </p>
+</header>
+
+<main class="archive">
+
+    <div class="archive-heading">
+        <span>SEALED WITH LOVE</span>
+        <h2>نامه‌هایی برای ترنج</h2>
+    </div>
+
+    <div class="envelopes" id="envelopes">
+
+        <button class="envelope" id="envelope1" onclick="openLetter(1)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">01</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">A Little Reminder</div>
+            <div class="envelope-month">Dey · دی</div>
+        </button>
+
+        <button class="envelope" id="envelope2" onclick="openLetter(2)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">02</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">On Difficult Days</div>
+            <div class="envelope-month">Bahman · بهمن</div>
+        </button>
+
+        <button class="envelope" id="envelope3" onclick="openLetter(3)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">03</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">Keep Dreaming</div>
+            <div class="envelope-month">Esfand · اسفند</div>
+        </button>
+
+        <button class="envelope" id="envelope4" onclick="openLetter(4)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">04</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">For Your New Beginnings</div>
+            <div class="envelope-month">Farvardin · فروردین</div>
+        </button>
+
+        <button class="envelope" id="envelope5" onclick="openLetter(5)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">05</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">You Are Becoming</div>
+            <div class="envelope-month">Ordibehesht · اردیبهشت</div>
+        </button>
+
+        <button class="envelope" id="envelope6" onclick="openLetter(6)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">06</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">A Letter from Me</div>
+            <div class="envelope-month">Khordad · خرداد</div>
+        </button>
+
+        <button class="envelope" id="envelope7" onclick="openLetter(7)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">07</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">Don't Forget to Live</div>
+            <div class="envelope-month">Tir · تیر</div>
+        </button>
+
+        <button class="envelope" id="envelope8" onclick="openLetter(8)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">08</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">For Your Brave Heart</div>
+            <div class="envelope-month">Mordad · مرداد</div>
+        </button>
+
+        <button class="envelope" id="envelope9" onclick="openLetter(9)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">09</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">A Thousand Possibilities</div>
+            <div class="envelope-month">Shahrivar · شهریور</div>
+        </button>
+
+        <button class="envelope" id="envelope10" onclick="openLetter(10)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">10</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">Look How Far You've Come</div>
+            <div class="envelope-month">Mehr · مهر</div>
+        </button>
+
+        <button class="envelope" id="envelope11" onclick="openLetter(11)">
+            <div class="envelope-art">
+                <span class="stamp">♡</span>
+                <span class="envelope-number">11</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">Before Another Year Ends</div>
+            <div class="envelope-month">Aban · آبان</div>
+        </button>
+
+        <button class="envelope" id="envelope12" onclick="openLetter(12)">
+            <div class="envelope-art">
+                <span class="stamp">🔒</span>
+                <span class="envelope-number">12</span>
+                <span class="bow">♡</span>
+            </div>
+            <div class="envelope-name">Until Your Next Birthday</div>
+            <div class="envelope-month">Azar · آذر</div>
+            <span class="lock-label" id="lockLabel12">LOCKED · قفل شده</span>
+        </button>
+
+    </div>
+
+    <div class="lock-message" id="lockMessage">
+        <div class="lock-icon">♡</div>
+        <h3 id="lockTitle">A Letter Waiting for You</h3>
+        <p id="lockText">
+            هنوز زمان باز کردن این نامه نرسیده.
+        </p>
+    </div>
+
+    <div class="closing">
+        <div class="english">
+            SOME WORDS ARE MEANT TO BE OPENED LATER.
+        </div>
+        <p>
+            بعضی حرف‌ها رو باید برای زمان مناسب نگه داشت.
+            <br>
+            بعضی نامه‌ها هم برای روزهای خاص نوشته می‌شن.
+        </p>
+    </div>
+
+</main>
+
+<div class="footer">
+    SEALED WITH LOVE, FROM YEGANEH.
+</div>
+
+<nav class="navigation">
+    <a href="reasons.html">
+        ← PREVIOUS PAGE
+        <br>
+        صفحه‌ی قبلی
+    </a>
+
+    <a href="birthday.html">
+        NEXT PAGE →
+        <br>
+        صفحه‌ی بعدی
+    </a>
+</nav>
+
+</div>
+
+<!-- LETTER MODAL -->
+
+<div class="modal" id="letterModal" onclick="outsideClose(event)">
+    <div class="letter">
+
+        <button class="close" onclick="closeLetter()">×</button>
+
+        <div class="letter-month" id="letterMonth"></div>
+        <h2 class="letter-title" id="letterTitle"></h2>
+        <div class="letter-subtitle" id="letterSubtitle"></div>
+        <div class="letter-body" id="letterBody"></div>
+
+        <div class="letter-end">
+            WITH LOVE, YEGANEH ♡
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+/* SOLAR CALENDAR */
+
+function gregorianToJalali(gy, gm, gd) {
+
+    const gdm = [
+        0,31,59,90,120,151,
+        181,212,243,273,304,334
+    ];
+
+    let gy2 = gm > 2 ? gy + 1 : gy;
+
+    let days = 355666 + (365 * gy)
+        + Math.floor((gy2 + 3) / 4)
+        - Math.floor((gy2 + 99) / 100)
+        + Math.floor((gy2 + 399) / 400)
+        + gd + gdm[gm - 1];
+
+    let jy = -1595 + 33 * Math.floor(days / 12053);
+
+    days %= 12053;
+
+    jy += 4 * Math.floor(days / 1461);
+
+    days %= 1461;
+
+    if (days > 365) {
+        jy += Math.floor((days - 1) / 365);
+        days = (days - 1) % 365;
+    }
+
+    let jm, jd;
+
+    if (days < 186) {
+        jm = 1 + Math.floor(days / 31);
+        jd = 1 + (days % 31);
+    } else {
+        jm = 7 + Math.floor((days - 186) / 30);
+        jd = 1 + ((days - 186) % 30);
+    }
+
+    return { jy, jm, jd };
+}
+
+
+/* TODAY'S SOLAR DATE */
+
+function getTodayJalali() {
+
+    const now = new Date();
+
+    return gregorianToJalali(
+        now.getFullYear(),
+        now.getMonth() + 1,
+        now.getDate()
+    );
+
+}
+
+
+/* UNLOCK DATES
+   1 Dey 1405 to 24 Azar 1406
+*/
+
+const unlockDates = [
+
+    { year: 1405, month: 10, day: 1 },
+    { year: 1405, month: 11, day: 1 },
+    { year: 1405, month: 12, day: 1 },
+
+    { year: 1406, month: 1, day: 1 },
+    { year: 1406, month: 2, day: 1 },
+    { year: 1406, month: 3, day: 1 },
+    { year: 1406, month: 4, day: 1 },
+    { year: 1406, month: 5, day: 1 },
+    { year: 1406, month: 6, day: 1 },
+    { year: 1406, month: 7, day: 1 },
+    { year: 1406, month: 8, day: 1 },
+
+    { year: 1406, month: 9, day: 24 }
+
+];
+
+
+const solarMonthNames = [
+    "",
+    "Farvardin",
+    "Ordibehesht",
+    "Khordad",
+    "Tir",
+    "Mordad",
+    "Shahrivar",
+    "Mehr",
+    "Aban",
+    "Azar",
+    "Dey",
+    "Bahman",
+    "Esfand"
+];
+
+const solarMonthPersian = [
+    "",
+    "فروردین",
+    "اردیبهشت",
+    "خرداد",
+    "تیر",
+    "مرداد",
+    "شهریور",
+    "مهر",
+    "آبان",
+    "آذر",
+    "دی",
+    "بهمن",
+    "اسفند"
+];
+
+
+/* CHECK DATE */
+
+function isUnlocked(number) {
+
+    const today = getTodayJalali();
+    const unlock = unlockDates[number - 1];
+
+    if (today.jy > unlock.year) return true;
+    if (today.jy < unlock.year) return false;
+
+    if (today.jm > unlock.month) return true;
+    if (today.jm < unlock.month) return false;
+
+    return today.jd >= unlock.day;
+
+}
+
+
+/* UPDATE ENVELOPES */
+
+function updateEnvelopes() {
+
+    for (let i = 1; i <= 12; i++) {
+
+        const envelope = document.getElementById("envelope" + i);
+        const unlocked = isUnlocked(i);
+
+        const stamp = envelope.querySelector(".stamp");
+
+        const oldLabel = envelope.querySelector(".lock-label");
+
+        if (unlocked) {
+
+            envelope.classList.remove("locked");
+
+            if (stamp) stamp.innerText = "♡";
+
+            if (oldLabel) oldLabel.remove();
+
+        } else {
+
+            envelope.classList.add("locked");
+
+            if (stamp) stamp.innerText = "🔒";
+
+            if (!oldLabel) {
+
+                const label = document.createElement("span");
+
+                label.className = "lock-label";
+                label.innerText = "LOCKED · قفل شده";
+
+                envelope.appendChild(label);
+
+            }
+
+        }
+
+    }
+
+}
+
+
+/* LETTER DATA */
+
+const letters = {
+
+1: {
+month: "DEY · دی",
+title: "A Little Reminder",
+subtitle: "یک یادآوری کوچیک",
+body: `ترنج عزیزم،
+
+این اولین نامه‌ایه که قراره توی این سال برات باز کنی و دلم می‌خواد با یه یادآوری کوچیک شروعش کنم.
+
+یادت نره که لازم نیست همیشه بهترین نسخه‌ی خودت باشی. لازم نیست هر روز پرانرژی، موفق، خوشحال و آماده‌ی فتح دنیا باشی. بعضی روزها فقط کافیه از پس همون روز بربیای و همین هم ارزشمنده.
+
+تو برای دوست‌داشتنی بودن لازم نیست کاری انجام بدی، چیزی رو ثابت کنی یا به جای خاصی برسی.
+
+فقط خواستم اول سال این رو بهت یادآوری کنم؛ خودت رو در تمام شلوغی‌های زندگی فراموش نکن.
+
+با مهر،
+یگانه ♡`
+},
+
+2: {
+month: "BAHMAN · بهمن",
+title: "On Difficult Days",
+subtitle: "برای روزهای سخت",
+body: `ترنج جان،
+
+می‌دونم همیشه همه‌چیز اون‌طوری که می‌خوای پیش نمی‌ره. گاهی آدم هرچقدر هم تلاش می‌کنه، باز نتیجه‌ای که انتظارش رو داشته نمی‌گیره. بعضی روزها هم حتی نمی‌دونه دقیقاً چی ناراحتش کرده.
+
+برای چنین روزهایی می‌خوام یه چیزی بهت بگم:
+
+قرار نیست همیشه محکم باشی. قرار نیست برای همه توضیح بدی که چرا خسته‌ای یا چرا امروز حوصله‌ی هیچ‌چیزی رو نداری.
+
+اگه یه روز همه‌چیز سخت شد، کمی به خودت استراحت بده. دنیا قرار نیست به خاطر چند ساعت یا چند روز مکث تو تموم بشه.
+
+امیدوارم همیشه آدم‌هایی اطرافت باشن که لازم نباشه پیششون نقش آدم قوی رو بازی کنی.
+
+و امیدوارم هیچ‌وقت فراموش نکنی که حتی در سخت‌ترین روزهات هم ارزشمند و دوست‌داشتنی هستی.
+
+دوستت دارم،
+یگانه ♡`
+},
+
+3: {
+month: "ESFAND · اسفند",
+title: "Keep Dreaming",
+subtitle: "به رؤیا دیدن ادامه بده",
+body: `ترنج عزیزم،
+
+می‌دونی یکی از چیزهایی که همیشه درباره‌ات تحسین کردم چیه؟ اینکه برای خواسته‌هات قدم برمی‌داری.
+
+تو از اون آدم‌هایی هستی که می‌تونن برای آینده‌شون رؤیاهای بزرگی داشته باشن و برای رسیدن بهشون تلاش کنن. دلم می‌خواد این ویژگی رو هیچ‌وقت از دست ندی.
+
+شاید بعضی از رؤیاهایی که امروز داری، چند سال دیگه شکل دیگه‌ای پیدا کنن. شاید بعضی‌هاشون به مقصد برسن و بعضی‌ها هم جای خودشون رو به آرزوهای تازه‌تری بدن.
+
+اشکالی نداره.
+
+فقط هیچ‌وقت به خاطر سخت بودن مسیر، خودت رو از داشتن رؤیاهای بزرگ محروم نکن.
+
+امیدوارم یه روز به عقب نگاه کنی و ببینی چقدر از چیزهایی که زمانی فقط توی ذهنت بودن، حالا بخشی از زندگی واقعی‌ات شدن.
+
+بهت ایمان دارم، گرون‌زاده.
+
+یگانه ♡`
+},
+
+4: {
+month: "FARVARDIN · فروردین",
+title: "For Your New Beginnings",
+subtitle: "برای شروع‌های تازه",
+body: `ترنج جان،
+
+هر شروع تازه‌ای یه جور هیجان عجیب با خودش داره؛ ترکیبی از ذوق، کنجکاوی و شاید کمی ترس.
+
+نمی‌دونم این روزها چه اتفاقات تازه‌ای توی زندگیت در جریانه، اما امیدوارم هر دری که به روت باز می‌شه، تو رو به تجربه‌های قشنگی برسونه.
+
+اگه قراره چیزی رو از اول شروع کنی، از اشتباه کردن نترس. اگه قراره وارد مسیر تازه‌ای بشی، لازم نیست از همون قدم اول همه‌چیز رو بلد باشی.
+
+گاهی قشنگ‌ترین اتفاقات زندگی درست از همون جاهایی شروع می‌شن که هنوز نمی‌دونیم قراره چه چیزی انتظارمون رو بکشه.
+
+امیدوارم همیشه شجاعت شروع کردن رو داشته باشی.
+
+و امیدوارم شروع‌های تازه، آدم‌ها و اتفاقات خوبی رو با خودشون برات بیارن.
+
+با مهر،
+یگانه ♡`
+},
+
+5: {
+month: "ORDIBEHESHT · اردیبهشت",
+title: "You Are Becoming",
+subtitle: "تو در حال ساخته شدنی",
+body: `ترنج عزیزم،
+
+گاهی اون‌قدر درگیر رسیدن به چیزی می‌شیم که فراموش می‌کنیم همین حالا هم در حال تغییر کردنیم.
+
+تو نسبت به چند سال پیشت فرق کردی. احتمالاً خودت هم وقتی به گذشته نگاه می‌کنی، می‌تونی چیزهایی رو ببینی که قبلاً توی شخصیتت وجود نداشتن.
+
+شاید هنوز کلی چیز باشه که بخوای یاد بگیری، تجربه کنی یا تغییرشون بدی؛ اما این به معنی کافی نبودن تو نیست.
+
+لازم نیست برای تبدیل شدن به آدمی که دوست داری باشی، از آدمی که الان هستی متنفر باشی.
+
+به خودت فرصت بده، اشتباه کن، یاد بگیر، تغییر کن و از این مسیر لذت ببر.
+
+من امیدوارم هر سال بیشتر از قبل به خودت نزدیک بشی؛ نه به تصویری که دیگران ازت انتظار دارن، بلکه به آدمی که واقعاً دوست داری باشی.
+
+یگانه ♡`
+},
+
+6: {
+month: "KHORDAD · خرداد",
+title: "A Letter from Me",
+subtitle: "نامه‌ای از طرف من",
+body: `ترنج من،
+
+امروز دلم خواست به‌جای اینکه درباره‌ی آرزوها و آینده‌ات حرف بزنم، کمی از خودمون بگم.
+
+از اون روزی که برای اولین بار بهت پیام دادم، از نگرانی‌ای که داشتم نکنه از پیام دادنم ناراحت بشی و از اینکه چقدر خوب جوابم رو دادی.
+
+از سوم خرداد ۱۴۰۱ که شاید هیچ‌کدوممون نمی‌دونستیم قراره این دوستی تا کجا ادامه پیدا کنه.
+
+از اولین باری که دیدمت، از آغوشی که هنوز یادمه، از خاطراتی که کم‌کم به تعدادشون اضافه شد و از تمام وقت‌هایی که حتی بدون حضور فیزیکی کنار هم بودیم.
+
+نمی‌دونم چند سال دیگه این نامه رو می‌خونی یا اون موقع زندگی هرکدوممون چه شکلیه؛ اما می‌خوام بدونی من برای تمام این خاطرات ارزش قائلم.
+
+ممنونم که بخشی از زندگی من شدی.
+
+موندگارم شو، ترنج.
+
+با تمام مهر،
+یگانه ♡`
+},
+
+7: {
+month: "TIR · تیر",
+title: "Don't Forget to Live",
+subtitle: "یادت نره زندگی کنی",
+body: `ترنج جان،
+
+یه وقت‌هایی اون‌قدر درگیر برنامه‌ریزی برای آینده و رسیدن به هدف‌هامون می‌شیم که یادمون می‌ره زندگی همین روزهاییه که داریم ازشون عبور می‌کنیم.
+
+دلم می‌خواد امسال فقط دنبال موفقیت‌های بزرگ نباشی.
+
+برای قدم زدن‌های بی‌هدف وقت بذاری، آهنگ‌های موردعلاقه‌ات رو گوش بدی، چیزهای تازه امتحان کنی، با آدم‌هایی که دوستشون داری وقت بگذرونی و برای اتفاقات کوچیک ذوق کنی.
+
+همون‌طور که خودت بلدی برای خوشحالی دیگران هیجان‌زده بشی، برای خوشحالی‌های خودت هم وقت بذار.
+
+همه‌چیز قرار نیست مفید، هدفمند یا در راستای رسیدن به یه مقصد مشخص باشه.
+
+بعضی لحظه‌ها فقط باید زندگی بشن.
+
+امیدوارم روزهای زیادی داشته باشی که آخرش با خودت بگی: «امروز واقعاً خوش گذشت.»
+
+دوستت دارم،
+یگانه ♡`
+},
+
+8: {
+month: "MORDAD · مرداد",
+title: "For Your Brave Heart",
+subtitle: "برای قلب شجاعت",
+body: `ترنج عزیزم،
+
+می‌خوام این نامه رو به اون بخشی از وجودت اختصاص بدم که وقتی با سختی روبه‌رو می‌شه، عقب نمی‌کشه.
+
+می‌دونم گاهی مسیر رسیدن به خواسته‌هات اون‌قدر که فکر می‌کردی آسون نیست. گاهی باید بیشتر صبر کنی، دوباره تلاش کنی یا حتی از مسیری که براش وقت گذاشتی برگردی.
+
+اما امیدوارم هیچ‌وقت شجاعتت رو با نترسیدن اشتباه نگیری.
+
+شجاع بودن یعنی گاهی بترسی و با این حال قدم برداری. یعنی ندونی آخر مسیر چی انتظارت رو می‌کشه، اما باز هم به خودت فرصت بدی.
+
+فقط یه چیز رو یادت نره؛ قرار نیست برای اثبات قوی بودنت، همیشه همه‌چیز رو به‌تنهایی تحمل کنی.
+
+امیدوارم همون‌قدر که برای جنگیدن شجاعی، برای استراحت کردن هم به خودت اجازه بدی.
+
+به قلب جسورت افتخار می‌کنم.
+
+یگانه ♡`
+},
+
+9: {
+month: "SHAHRIVAR · شهریور",
+title: "A Thousand Possibilities",
+subtitle: "هزاران امکان پیش رو",
+body: `ترنج جان،
+
+فکر کردن به تمام چیزهایی که هنوز تجربه نکردی، به نظرم یکی از قشنگ‌ترین قسمت‌های زندگیه.
+
+هنوز کلی آدم هستن که قراره بشناسیشون، شهرهایی که قراره توی خیابون‌هاشون قدم بزنی، کتاب‌هایی که قراره بخونیشون، آهنگ‌هایی که قراره عاشقشون بشی و اتفاقاتی که هنوز حتی نمی‌تونی تصورشون کنی.
+
+شاید بعضی از بهترین روزهای زندگیت هنوز از راه نرسیدن.
+
+پس اگه گاهی احساس کردی از چیزی جا موندی، یادت باشه زندگی یه مسابقه نیست که همه مجبور باشن توی یه زمان مشخص به یه مقصد مشترک برسن.
+
+مسیر تو، زمان‌بندی تو و تجربه‌های تو متعلق به خودتن.
+
+امیدوارم دنیا فرصت‌های زیادی برای کشف کردن بهت بده.
+
+و امیدوارم هیچ‌وقت از ناشناخته‌های قشنگ زندگی نترسی.
+
+با مهر،
+یگانه ♡`
+},
+
+10: {
+month: "MEHR · مهر",
+title: "Look How Far You've Come",
+subtitle: "ببین تا کجا اومدی",
+body: `ترنج عزیزم،
+
+یه لحظه دست از فکر کردن به چیزهایی که هنوز بهشون نرسیدی بردار و به مسیری که تا اینجا اومدی نگاه کن.
+
+به تمام روزهایی که سخت بودن اما گذشتن، به تصمیم‌هایی که گرفتنشون آسون نبود، به هدف‌هایی که براشون تلاش کردی و به نسخه‌هایی از خودت که پشت سر گذاشتی.
+
+شاید هنوز به بعضی از چیزهایی که می‌خواستی نرسیده باشی، اما این نباید باعث بشه تمام مسیر طی‌شده رو نادیده بگیری.
+
+تو فقط نتیجه‌ی آخر تلاش‌هات نیستی؛ تمام قدم‌هایی که برداشتی هم بخشی از داستانتن.
+
+امیدوارم وقتی به خودت نگاه می‌کنی، فقط کمبودها و اشتباهاتت رو نبینی.
+
+امیدوارم بتونی به خودت افتخار کنی؛ حتی برای کارهای کوچیکی که شاید هیچ‌کس جز خودت ازشون خبر نداره.
+
+ببین چقدر راه اومدی، ترنج.
+
+یگانه ♡`
+},
+
+11: {
+month: "ABAN · آبان",
+title: "Before Another Year Ends",
+subtitle: "قبل از تموم شدن یک سال دیگه",
+body: `ترنج جان،
+
+یه سال دیگه هم داره به پایان خودش نزدیک می‌شه.
+
+نمی‌دونم این ماه‌ها برای تو چطور گذشتن؛ پر از اتفاقات خوب بودن یا روزهایی داشتن که دلت می‌خواسته زودتر تموم بشن.
+
+اما امیدوارم قبل از اینکه سال رو پشت سر بذاری، کمی برای خودت وقت بذاری و به تمام چیزهایی که تجربه کردی فکر کنی.
+
+به آدم‌هایی که وارد زندگیت شدن، به آدم‌هایی که از کنارت رفتن، به چیزهایی که یاد گرفتی و حتی به اتفاقاتی که برخلاف میلت پیش رفتن.
+
+همه‌ی سال‌ها قرار نیست بهترین سال زندگی‌مون باشن. بعضی سال‌ها فقط میان تا چیزهایی رو بهمون یاد بدن که شاید هیچ‌وقت فراموش نکنیم.
+
+امیدوارم از این سال، هر چیزی که به رشدت کمک کرده رو با خودت ببری و باقی رو با خیال راحت پشت سر بذاری.
+
+و امیدوارم برای سال تازه، هنوز کلی ذوق و امید توی دلت داشته باشی.
+
+دوستت دارم،
+یگانه ♡`
+},
+
+12: {
+month: "AZAR · آذر",
+title: "Until Your Next Birthday",
+subtitle: "تا تولد بعدی‌ات",
+body: `ترنج عزیزم،
+
+خب، رسیدیم به آخرین نامه.
+
+وقتی این یکی رو باز می‌کنی، احتمالاً فقط چند قدم تا بیست‌ویک‌سالگی فاصله داری.
+
+نمی‌دونم این دوازده ماه چطور گذشتن. نمی‌دونم چندتا از آرزوهات به حقیقت پیوستن، چند بار خندیدی، چند بار گریه کردی، چند نفر رو شناختی و چند بار مجبور شدی از نو شروع کنی.
+
+اما امیدوارم وقتی به سالی که پشت سر گذاشتی نگاه می‌کنی، بتونی لحظه‌هایی رو پیدا کنی که ارزش به خاطر سپردن داشته باشن.
+
+می‌خوام بدونی که برای من، مهم نیست در بیست‌ویک‌سالگی دقیقاً به کجا رسیده باشی یا چه چیزهایی به دست آورده باشی.
+
+من همچنان برای خودِ تو خوشحالم؛ برای تمام چیزهایی که هستی و تمام چیزهایی که هنوز قراره بشی.
+
+امیدوارم سال جدید زندگیت پر از اتفاقات خوب، آدم‌های امن، رؤیاهای تازه و خوشحالی‌های واقعی باشه.
+
+و امیدوارم هر سال، بهانه‌های بیشتری برای دوست داشتن زندگی پیدا کنی.
+
+زادروز بعدیت هم پیشاپیش مبارک، گرون‌زاده.
+
+تا نامه‌ی بعدی، تا خاطره‌ی بعدی و تا تمام روزهایی که هنوز قراره ازشون چیزی بسازیم...
+
+موندگارم شو.
+
+با تمام مهر،
+یگانه ♡`
+}
+
+};
+
+
+/* OPEN LETTER */
+
+function openLetter(number) {
+
+    if (!isUnlocked(number)) {
+
+        const unlock = unlockDates[number - 1];
+
+        const monthName = solarMonthPersian[unlock.month];
+
+        const message = document.getElementById("lockMessage");
+        const title = document.getElementById("lockTitle");
+        const text = document.getElementById("lockText");
+
+        title.innerText = "A Letter Waiting for You";
+
+        if (number === 12) {
+
+            text.innerHTML =
+                "این نامه برای روز تولد بیست‌ویک‌سالگیت نگه داشته شده.<br>" +
+                "۲۴ آذر ۱۴۰۶ دوباره به سراغش بیا، گرون‌زاده! ♡";
+
+        } else {
+
+            text.innerHTML =
+                "هنوز زمان باز کردن این نامه نرسیده.<br>" +
+                "این پاکت در " + unlock.day + " " + monthName +
+                " " + unlock.year + " باز می‌شه.<br>" +
+                "کمی دیگه صبر کن، گرون‌زاده! ♡";
+
+        }
+
+        message.classList.add("show");
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        return;
+    }
+
+    const letter = letters[number];
+
+    if (!letter) return;
+
+    document.getElementById("letterMonth").innerText = letter.month;
+    document.getElementById("letterTitle").innerText = letter.title;
+    document.getElementById("letterSubtitle").innerText = letter.subtitle;
+    document.getElementById("letterBody").innerText = letter.body;
+
+    document.getElementById("letterModal").classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+/* CLOSE LETTER */
+
+function closeLetter() {
+
+    document.getElementById("letterModal").classList.remove("show");
+
+    document.body.style.overflow = "auto";
+
+}
+
+
+function outsideClose(event) {
+
+    if (event.target.id === "letterModal") {
+        closeLetter();
+    }
+
+}
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeLetter();
+    }
+
+});
+
+
+/* INITIALIZE */
+
+updateEnvelopes();
+
+</script>
+
+</body>
+</html>
