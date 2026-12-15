@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Little Pieces of Us | The Toranj Archive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f8f3e9;
+    --paper: #fffdf7;
+    --blue: #526d85;
+    --dark-blue: #30495f;
+    --orange: #d58b57;
+    --text: #45413d;
+    --muted: #91877d;
+    --line: #e8dfd1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    padding: 25px 16px 50px;
+    line-height: 2;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin: 30px 0 40px;
+}
+
+.page-number {
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 13px;
+    letter-spacing: 4px;
+    direction: ltr;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-blue);
+    font-size: clamp(32px, 7vw, 52px);
+    direction: ltr;
+    line-height: 1.3;
+    margin-top: 15px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.intro {
+    max-width: 570px;
+    margin: 22px auto 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2.2;
+}
+
+/* MAIN PAPER */
+
+.archive {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(25px, 6vw, 55px);
+    box-shadow: 0 12px 35px rgba(80, 65, 45, 0.06);
+}
+
+.archive-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.archive-heading span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 12px;
+    letter-spacing: 3px;
+    direction: ltr;
+}
+
+.archive-heading h2 {
+    color: var(--dark-blue);
+    font-size: 19px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* TIMELINE */
+
+.timeline {
+    position: relative;
+    max-width: 620px;
+    margin: auto;
+    padding: 5px 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: #d9cdbd;
+}
+
+.event {
+    position: relative;
+    padding-right: 48px;
+    margin-bottom: 42px;
+}
+
+.event:last-child {
+    margin-bottom: 10px;
+}
+
+.dot {
+    position: absolute;
+    right: 5px;
+    top: 7px;
+    width: 15px;
+    height: 15px;
+    background: var(--orange);
+    border: 3px solid var(--paper);
+    outline: 1px solid var(--orange);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.event:nth-child(even) .dot {
+    background: var(--blue);
+    outline-color: var(--blue);
+}
+
+.event-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 1px;
+    direction: ltr;
+    text-align: right;
+    line-height: 1.8;
+}
+
+.event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark-blue);
+    direction: ltr;
+    text-align: right;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.event-persian {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.event-number {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+    color: #b7aa99;
+    direction: ltr;
+    margin-top: 7px;
+    letter-spacing: 2px;
+}
+
+/* ENDING */
+
+.closing {
+    text-align: center;
+    margin: 55px 10px 15px;
+    padding-top: 30px;
+    border-top: 1px dashed var(--line);
+}
+
+.closing .english {
+    font-family: 'Playfair Display', serif;
+    color: var(--orange);
+    font-size: 17px;
+    direction: ltr;
+}
+
+.closing p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 2.3;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    direction: ltr;
+    margin: 30px 0;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--dark-blue);
+    border: 1px solid #d9cdbd;
+    padding: 10px 15px;
+    font-size: 11px;
+    background: rgba(255,255,255,.35);
+    transition: .3s;
+}
+
+.navigation a:hover {
+    background: var(--dark-blue);
+    color: white;
+}
+
+/* MOBILE */
+
+@media(max-width: 500px) {
+
+    body {
+        padding: 15px 11px 35px;
+    }
+
+    .archive {
+        padding: 27px 19px;
+    }
+
+    .event {
+        padding-right: 42px;
+        margin-bottom: 38px;
+    }
+
+    .event-title {
+        font-size: 18px;
+    }
+
+    .event-persian {
+        font-size: 12px;
+    }
+
+    .navigation a {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="page-number">05 / 08</div>
+
+        <h1 class="title">LITTLE PIECES OF US</h1>
+
+        <div class="subtitle">تکه‌های کوچیک از دنیای ما</div>
+
+        <p class="intro">
+            Some moments become memories before we even realize it.
+            <br>
+            بعضی لحظه‌ها، قبل از اینکه بفهمیم، تبدیل به خاطره می‌شن.
+        </p>
+
+    </header>
+
+
+    <!-- TIMELINE -->
+
+    <main class="archive">
+
+        <div class="archive-heading">
+
+            <span>OUR TIMELINE</span>
+
+            <h2>خط زمانی دوستی ما</h2>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <!-- 01 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    JUNE 3, 2022 · ۳ خرداد ۱۴۰۱
+                </div>
+
+                <div class="event-title">
+                    The Beginning
+                </div>
+
+                <div class="event-persian">
+                    شروع یک دوستی
+                </div>
+
+                <div class="event-number">01</div>
+
+            </div>
+
+
+            <!-- 02 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    NOWRUZ 2024 · نوروز ۱۴۰۳
+                </div>
+
+                <div class="event-title">
+                    The First Hug
+                </div>
+
+                <div class="event-persian">
+                    اولین دیدار و اولین آغوش
+                </div>
+
+                <div class="event-number">02</div>
+
+            </div>
+
+
+            <!-- 03 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    SEPTEMBER 25, 2024 · ۲۵ شهریور ۱۴۰۳
+                </div>
+
+                <div class="event-title">
+                    A Day at Ecomall
+                </div>
+
+                <div class="event-persian">
+                    دیدار در اکومال کرج
+                </div>
+
+                <div class="event-number">03</div>
+
+            </div>
+
+
+            <!-- 04 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    NOWRUZ 2025 · نوروز ۱۴۰۴
+                </div>
+
+                <div class="event-title">
+                    Another Nowruz
+                </div>
+
+                <div class="event-persian">
+                    یک نوروز دیگر کنار هم
+                </div>
+
+                <div class="event-number">04</div>
+
+            </div>
+
+
+            <!-- 05 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    FEBRUARY 27, 2025 · ۹ اسفند ۱۴۰۳
+                </div>
+
+                <div class="event-title">
+                    Her Happiness
+                </div>
+
+                <div class="event-persian">
+                    ورود ترنج به رابطه
+                </div>
+
+                <div class="event-number">05</div>
+
+            </div>
+
+
+            <!-- 06 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    SCHOOL DAYS
+                </div>
+
+                <div class="event-title">
+                    The Same Finish Line
+                </div>
+
+                <div class="event-persian">
+                    کنکور و فارغ‌التحصیلی از مدرسه
+                </div>
+
+                <div class="event-number">06</div>
+
+            </div>
+
+
+            <!-- 07 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    A NEW CHAPTER
+                </div>
+
+                <div class="event-title">
+                    New Beginnings
+                </div>
+
+                <div class="event-persian">
+                    شروع دانشگاه و رسیدن به رشته‌های موردعلاقه
+                </div>
+
+                <div class="event-number">07</div>
+
+            </div>
+
+
+            <!-- 08 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    THROUGH THE HARD DAYS
+                </div>
+
+                <div class="event-title">
+                    Through It All
+                </div>
+
+                <div class="event-persian">
+                    روزهای اعتراضات و کنار هم ماندن
+                </div>
+
+                <div class="event-number">08</div>
+
+            </div>
+
+
+            <!-- 09 -->
+
+            <div class="event">
+
+                <div class="dot"></div>
+
+                <div class="event-date">
+                    SEPTEMBER 16, 2026 · ۲۵ شهریور ۱۴۰۵
+                </div>
+
+                <div class="event-title">
+                    When I Needed You
+                </div>
+
+                <div class="event-persian">
+                    روزی که ترنج کنارم بود
+                </div>
+
+                <div class="event-number">09</div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- CLOSING -->
+
+        <div class="closing">
+
+            <div class="english">
+                AND THIS TIMELINE IS STILL GROWING...
+            </div>
+
+            <p>
+                این خط زمانی هنوز تموم نشده.
+                <br>
+                هنوز اتفاقات زیادی هست که قراره بهش اضافه بشن.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        MADE OF MEMORIES, KEPT WITH LOVE.
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+        <a href="story.html">
+            ← PREVIOUS PAGE
+            <br>
+            صفحه‌ی قبلی
+        </a>
+
+        <a href="reasons.html">
+            NEXT PAGE →
+            <br>
+            صفحه‌ی بعدی
+        </a>
+
+    </nav>
+
+</div>
+
+</body>
+  </html>
